@@ -1,0 +1,236 @@
+{
+  "testedAt": "2026-12-21T19:11:34.462Z",
+  "timezone": "Asia/Shanghai",
+  "endpoint": "https://mysuanli.top/v1/chat/completions",
+  "note": "单轮小样本冒烟测试；延迟含公网波动；不代表长期稳定性、完整质量排名或任何 SLA。",
+  "maxTokens": 1200,
+  "tasks": [
+    {
+      "id": "extract_json",
+      "title": "中文评论结构化提取",
+      "rubric": "合法 JSON；sentiment=mixed；topics 覆盖物流/电池/客服；urgent=false。"
+    },
+    {
+      "id": "math_discount",
+      "title": "先涨后降的百分比计算",
+      "rubric": "最终价格为原价的96%，即下跌4%；结论与算式一致。"
+    },
+    {
+      "id": "python_empty_list",
+      "title": "Python 边界问题与最小修复",
+      "rubric": "识别空列表导致 ZeroDivisionError；修复为显式处理空列表或先检查；不改变正常输入语义。"
+    },
+    {
+      "id": "edit_only",
+      "title": "只输出润色后的句子",
+      "rubric": "只输出一句中文；保留天气恶劣、七项测试全部完成、没有推迟三项事实；删除冗余关联词。"
+    },
+    {
+      "id": "faithful_summary",
+      "title": "带硬约束的通知摘要",
+      "rubric": "不超过35个汉字；日期、暂停提现的生效范围、23日18:00截止均正确；不添加通知没有的信息。"
+    }
+  ],
+  "runs": [
+    {
+      "model": "gpt-6-astra",
+      "taskId": "extract_json",
+      "index": 0,
+      "startedAt": "2026-12-21T19:11:34.465Z",
+      "httpStatus": 200,
+      "elapsedMs": 5048,
+      "finishReason": "stop",
+      "content": "{\"sentiment\":\"mixed\",\"topics\":[\"物流与包装\",\"电池续航\",\"客服\"],\"urgent\":false}",
+      "hanCharCount": 11,
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 87,
+        "total_tokens": 165,
+        "completion_tokens_details": {
+          "reasoning_tokens": 57
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6-astra",
+      "taskId": "math_discount",
+      "index": 0,
+      "startedAt": "2026-12-21T19:11:40.330Z",
+      "httpStatus": 200,
+      "elapsedMs": 5940,
+      "finishReason": "stop",
+      "content": "跌4%。  \n算式：1.2 × 0.8 = 0.96（原价的96%）",
+      "hanCharCount": 6,
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 66,
+        "total_tokens": 123,
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6-astra",
+      "taskId": "python_empty_list",
+      "index": 0,
+      "startedAt": "2026-12-21T19:11:47.078Z",
+      "httpStatus": 200,
+      "elapsedMs": 14579,
+      "finishReason": "stop",
+      "content": "```python\ndef average(nums):\n    if not nums:\n        raise ValueError(\"nums 不能为空\")\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums)\n```\n\n边界问题是 `nums` 为空时会因除以零而报错，修复后会明确抛出 `ValueError`。",
+      "hanCharCount": 28,
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 270,
+        "total_tokens": 328,
+        "completion_tokens_details": {
+          "reasoning_tokens": 185
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6-astra",
+      "taskId": "edit_only",
+      "index": 0,
+      "startedAt": "2026-12-21T19:12:02.463Z",
+      "httpStatus": 200,
+      "elapsedMs": 6366,
+      "finishReason": "stop",
+      "content": "尽管天气恶劣，我们仍按计划完成了全部七项测试，无一推迟。",
+      "hanCharCount": 25,
+      "usage": {
+        "prompt_tokens": 67,
+        "completion_tokens": 80,
+        "total_tokens": 147,
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6-astra",
+      "taskId": "faithful_summary",
+      "index": 0,
+      "startedAt": "2026-12-21T19:12:09.641Z",
+      "httpStatus": 200,
+      "elapsedMs": 17057,
+      "finishReason": "stop",
+      "content": "12月24日22:00至25日06:00暂停提现（充值正常）；本月23日18:00前提交申请。",
+      "hanCharCount": 20,
+      "usage": {
+        "prompt_tokens": 110,
+        "completion_tokens": 805,
+        "total_tokens": 915,
+        "completion_tokens_details": {
+          "reasoning_tokens": 769
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "taskId": "extract_json",
+      "index": 1,
+      "startedAt": "2026-12-21T19:12:27.501Z",
+      "httpStatus": 200,
+      "elapsedMs": 5069,
+      "finishReason": "stop",
+      "content": "{\"sentiment\":\"mixed\",\"topics\":[\"物流与包装\",\"电池续航\",\"客服响应\"],\"urgent\":false}",
+      "hanCharCount": 13,
+      "usage": {
+        "prompt_tokens": 78,
+        "completion_tokens": 94,
+        "total_tokens": 172,
+        "completion_tokens_details": {
+          "reasoning_tokens": 63
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "taskId": "math_discount",
+      "index": 1,
+      "startedAt": "2026-12-21T19:12:33.377Z",
+      "httpStatus": 200,
+      "elapsedMs": 6592,
+      "finishReason": "stop",
+      "content": "跌，低于原价4%。  \n算式：1.2 × 0.8 = 0.96（即原价的96%）",
+      "hanCharCount": 11,
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 72,
+        "total_tokens": 129,
+        "completion_tokens_details": {
+          "reasoning_tokens": 33
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "taskId": "python_empty_list",
+      "index": 1,
+      "startedAt": "2026-12-21T19:12:40.787Z",
+      "httpStatus": 200,
+      "elapsedMs": 4742,
+      "finishReason": "stop",
+      "content": "```python\ndef average(nums):\n    if len(nums) == 0:\n        raise ValueError(\"nums must not be empty\")\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums)\n```\n\n边界问题是 `nums` 为空时会除以零；修复是在计算前明确拒绝空输入。",
+      "hanCharCount": 26,
+      "usage": {
+        "prompt_tokens": 58,
+        "completion_tokens": 167,
+        "total_tokens": 225,
+        "completion_tokens_details": {
+          "reasoning_tokens": 82
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "taskId": "edit_only",
+      "index": 1,
+      "startedAt": "2026-12-21T19:12:46.337Z",
+      "httpStatus": 200,
+      "elapsedMs": 4812,
+      "finishReason": "stop",
+      "content": "尽管天气恶劣，我们仍按计划完成了全部七项测试，没有一项推迟。",
+      "hanCharCount": 27,
+      "usage": {
+        "prompt_tokens": 67,
+        "completion_tokens": 102,
+        "total_tokens": 169,
+        "completion_tokens_details": {
+          "reasoning_tokens": 74
+        }
+      },
+      "error": null
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "taskId": "faithful_summary",
+      "index": 1,
+      "startedAt": "2026-12-21T19:12:51.959Z",
+      "httpStatus": 200,
+      "elapsedMs": 18083,
+      "finishReason": "stop",
+      "content": "12月24日22时至25日6时暂停提现；申请须于本月23日18时前提交。",
+      "hanCharCount": 21,
+      "usage": {
+        "prompt_tokens": 110,
+        "completion_tokens": 596,
+        "total_tokens": 706,
+        "completion_tokens_details": {
+          "reasoning_tokens": 564
+        }
+      },
+      "error": null
+    }
+  ]
+}

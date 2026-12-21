@@ -1,0 +1,25 @@
+{
+  "name": "md-batch-translate",
+  "version": "0.1.0",
+  "description": "A free, dependency-free CLI for batch translating Markdown and text with any OpenAI-compatible API.",
+  "type": "module",
+  "bin": {
+    "md-batch-translate": "./bin/md-batch-translate.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node ./bin/md-batch-translate.mjs",
+    "check": "node --check ./bin/md-batch-translate.mjs && node --check ./src/cli.mjs && node --check ./src/text.mjs && node --check ./src/client.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "markdown",
+    "translation",
+    "cli",
+    "openai-compatible",
+    "batch"
+  ],
+  "license": "MIT"
+}

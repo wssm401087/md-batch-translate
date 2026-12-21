@@ -1,0 +1,7 @@
+node_modules/
+.md-translate-cache/
+out/
+dist/
+*.tmp
+.env
+*.log
