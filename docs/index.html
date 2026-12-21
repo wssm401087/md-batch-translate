@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="神域算力免费开源工具：批量翻译 Markdown、批量分类评论 CSV，零第三方依赖。附免费 GPT 小样本实测与使用边界。">
+  <title>神域算力 · 免费 AI 批处理工具</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0c10; --panel:#14161d; --panel2:#1b1e27; --line:#2b2f3b; --text:#f2efe8; --muted:#a9abb5; --gold:#ffd25a; --gold2:#e9a92d; --green:#6fe0a6; --red:#ff8c82; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin:0; background:radial-gradient(1000px 520px at 82% -8%, #3a2c0e 0%, transparent 62%), var(--bg); color:var(--text); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    a { color:var(--gold); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { width:min(1080px, calc(100% - 40px)); margin:auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:24px 0; }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--text); font-weight:700; letter-spacing:.02em; }
+    .mark { width:36px; height:36px; display:grid; place-items:center; border-radius:11px; color:#16120a; background:linear-gradient(135deg,var(--gold),var(--gold2)); box-shadow:0 0 28px #ffd25a33; }
+    nav { display:flex; gap:22px; font-size:14px; }
+    nav a { color:var(--muted); }
+    .hero { padding:72px 0 42px; }
+    .eyebrow { color:var(--gold); font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
+    h1 { font-size:clamp(34px,6vw,64px); line-height:1.15; margin:0 0 22px; letter-spacing:-.03em; max-width:900px; }
+    .grad { color:transparent; background:linear-gradient(100deg,#ffe59b,#ffc844 58%,#e99925); background-clip:text; -webkit-background-clip:text; }
+    .lead { color:#c9cad1; font-size:clamp(17px,2.2vw,21px); max-width:760px; margin:0 0 30px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; padding:11px 19px; font-weight:700; color:#16120a; background:linear-gradient(135deg,var(--gold),var(--gold2)); border:1px solid #ffd25a66; }
+    .btn:hover { text-decoration:none; filter:brightness(1.08); }
+    .btn.ghost { color:var(--text); background:#ffffff08; border-color:var(--line); }
+    .chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; color:var(--muted); font-size:13px; }
+    .chips span { border:1px solid var(--line); background:#15171dcc; border-radius:99px; padding:4px 12px; }
+    section { padding:36px 0; }
+    .sec-head { display:flex; align-items:baseline; gap:12px; margin-bottom:18px; }
+    .sec-head h2 { font-size:clamp(24px,3.5vw,34px); margin:0; letter-spacing:-.02em; }
+    .sec-head span { color:var(--muted); font-size:14px; }
+    .grid { display:grid; gap:18px; }
+    @media (min-width:780px) { .cols2 { grid-template-columns:1fr 1fr; } }
+    .card { background:linear-gradient(180deg,#181b23d9,#12141ae6); border:1px solid var(--line); border-radius:18px; padding:25px; box-shadow:0 18px 50px #00000033; }
+    .card h3 { margin:0 0 8px; font-size:23px; line-height:1.35; }
+    .tag { display:inline-block; color:var(--green); font-size:12px; border:1px solid #4daf7e55; background:#17312666; border-radius:99px; padding:2px 10px; margin-bottom:12px; }
+    .muted { color:var(--muted); }
+    ul.clean { padding-left:1.15em; color:#c9cad1; }
+    ul.clean li { margin:6px 0; }
+    .card .links { display:flex; flex-wrap:wrap; gap:16px; margin-top:20px; font-weight:650; }
+    code, pre { font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+    code { color:#ffe9a6; }
+    pre { overflow:auto; background:#090a0d; border:1px solid #252a34; border-radius:12px; padding:17px; color:#d9dce3; font-size:13px; line-height:1.7; }
+    .steps { display:grid; gap:16px; counter-reset:step; }
+    .step { display:grid; grid-template-columns:42px 1fr; gap:14px; align-items:start; }
+    .step:before { counter-increment:step; content:counter(step); display:grid; place-items:center; width:34px; height:34px; border-radius:10px; color:var(--gold); background:#ffd25a12; border:1px solid #ffd25a38; font-weight:750; }
+    .step b { display:block; margin-bottom:3px; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:#12141a; }
+    table { border-collapse:collapse; width:100%; min-width:700px; font-size:14px; }
+    th, td { text-align:left; padding:13px 16px; border-bottom:1px solid #272b35; }
+    th { color:#c8cad2; font-weight:650; background:#181b23; }
+    tr:last-child td { border-bottom:0; }
+    .ok { color:var(--green); }
+    .warn { color:#ffd25a; }
+    .note { border-left:3px solid var(--gold2); padding:12px 16px; background:#ffd25a0b; color:#d3d0c7; border-radius:0 10px 10px 0; margin-top:18px; font-size:14px; }
+    footer { border-top:1px solid var(--line); padding:30px 0 42px; color:var(--muted); font-size:13px; }
+    .footer-row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; }
+    @media (max-width:640px) { header nav { display:none; } .hero { padding-top:42px; } .card { padding:21px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top"><span class="mark">神</span>神域算力 · 免费工具实验室</a>
+      <nav aria-label="页面导航">
+        <a href="#tools">免费工具</a><a href="#benchmark">实测记录</a><a href="#start">怎么用</a><a href="https://mysuanli.top/model-plaza">模型与价格</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow">Free tools · Open source · No paid ads</div>
+        <h1>把便宜的 token，<br>变成<span class="grad">真正省事的工具。</span></h1>
+        <p class="lead">这里有两款免费开源的本地命令行工具：批量翻译文档、批量分析评论。代码开源、零第三方依赖，可以接任何 OpenAI 兼容接口，也可以先拿免费模型试。</p>
+        <div class="actions">
+          <a class="btn" href="#tools">看看两款工具</a>
+          <a class="btn ghost" href="https://github.com/wssm401087">GitHub 主页 ↗</a>
+        </div>
+        <div class="chips"><span>Node.js 18.17+</span><span>零第三方依赖</span><span>MIT 开源</span><span>密钥只读环境变量</span></div>
+      </section>
+
+      <section id="tools">
+        <div class="sec-head"><h2>两款免费工具</h2><span>本地运行，数据发给谁由你选</span></div>
+        <div class="grid cols2">
+          <article class="card">
+            <span class="tag">文档批处理</span>
+            <h3>md-batch-translate</h3>
+            <p class="muted">把整个目录的 Markdown／TXT 批量翻译，围栏代码块完全不发给模型；行内代码、链接地址、HTML 和术语表受占位符保护。</p>
+            <ul class="clean">
+              <li>并发请求、429／5xx 重试、缓存断点续跑</li>
+              <li>模型漏掉受保护内容会报错，不静默写坏文件</li>
+              <li>无密钥可估算规模；实际调用后汇总 token 用量</li>
+            </ul>
+            <div class="links"><a href="https://github.com/wssm401087/md-batch-translate">源码与用法 ↗</a><a href="https://github.com/wssm401087/md-batch-translate/releases/tag/v0.1.0">下载 v0.1.0 ↗</a></div>
+          </article>
+          <article class="card">
+            <span class="tag">评论／工单分析</span>
+            <h3>review-batch-labeler</h3>
+            <p class="muted">读取评论 CSV，逐条返回情感、主题标签、紧急标记；保留原列，输出新的带标签 CSV 和标签分布汇总。</p>
+            <ul class="clean">
+              <li>严格校验 JSON、允许的主题标签和布尔类型</li>
+              <li>格式错误重试，成功结果缓存，失败行保留原因</li>
+              <li>支持带引号、逗号、换行的 CSV 和中文 Excel</li>
+            </ul>
+            <div class="links"><a href="https://github.com/wssm401087/review-batch-labeler">源码与用法 ↗</a><a href="https://github.com/wssm401087/review-batch-labeler/releases/tag/v0.1.0">下载 v0.1.0 ↗</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="benchmark">
+        <div class="sec-head"><h2>先看实测，再决定用哪个</h2><span>2026-12-22 凌晨 · 站长自测小样本</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>同样 5 个中文小任务</th><th>符合预设</th><th>单次平均延迟</th><th>用量／成本</th></tr></thead>
+            <tbody>
+              <tr><td>免费 gpt-6-astra</td><td class="ok">5／5</td><td>9.80 秒</td><td>输出 1,308 token</td></tr>
+              <tr><td>免费 gpt-6.1-sol</td><td class="ok">5／5</td><td>7.86 秒</td><td>输出 1,031 token</td></tr>
+              <tr><td>付费 deepseek-v4.1-flash</td><td class="warn">4／5，有一项主观口径差异</td><td>4.10 秒</td><td>输入 580／输出 3,474 token，实扣 ¥0.0066012</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">只是单轮、每题一次的站长自测，不能当作长期性能排名。免费模型在简单任务上已经够用；付费 DeepSeek 这次响应更快，适合确认需求后的持续批量使用。推理 token 也计入输出预算，短答案不代表低用量。完整原始输出在 GitHub 仓库的 benchmarks 目录。</p>
+      </section>
+
+      <section id="start">
+        <div class="sec-head"><h2>怎么用</h2><span>不用买服务器，不用注册本工具</span></div>
+        <div class="grid cols2">
+          <div class="card">
+            <div class="steps">
+              <div class="step"><div><b>准备 Node.js 18.17+</b><span class="muted">下载任一工具压缩包或克隆仓库。</span></div></div>
+              <div class="step"><div><b>选择你自己的模型服务</b><span class="muted">设置 <code>AI_BASE_URL</code>、<code>AI_MODEL</code>、<code>AI_API_KEY</code>；密钥只从环境变量读取。</span></div></div>
+              <div class="step"><div><b>先小样本试，再批量跑</b><span class="muted">重要输出保留原文、人工抽查；紧急标签只作为优先查看线索。</span></div></div>
+            </div>
+          </div>
+          <div>
+            <pre><code># 批量翻译示例（目录里先放你的 Markdown）
+git clone https://github.com/wssm401087/md-batch-translate.git
+cd md-batch-translate
+
+export AI_BASE_URL="https://mysuanli.top/v1"
+export AI_MODEL="gpt-6.1-sol"
+export AI_API_KEY="你的密钥"
+
+node ./bin/md-batch-translate.mjs ./my-docs \
+  --out ./my-docs-zh --target zh-CN</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="card">
+          <span class="tag">维护者自荐</span>
+          <h3>关于神域算力平台</h3>
+          <p class="muted">我是这个新站的站长，一个学生。站点主推 DeepSeek 和 GPT-Pro，另外有「免费gpt」和「免费聚合001」等免费分组可以先零成本试。免费上游有每日额度且不保证质量与长期稳定，凌晨 3 点重置；其他分组需预约恢复。工具不绑定本站，你也可以完全不注册，用自己的接口。</p>
+          <p><a href="https://mysuanli.top/register">了解神域算力平台 →</a>　<a href="https://mysuanli.top/model-plaza">查看实时模型与价格 →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-row"><span>© 2026 神域算力 · 免费工具实验室</span><span>自测不是第三方检测；开源软件按 MIT 许可提供。</span></div>
+    </footer>
+  </div>
+</body>
+</html>
